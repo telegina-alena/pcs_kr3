@@ -1,0 +1,209 @@
+<Window x:Class="HttpServerApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HTTP Сервер и Клиент"
+                Height="600"
+                Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+        <Grid>
+                <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Левая панель - Сервер -->
+                <StackPanel Grid.Column="0"
+                                Margin="10">
+                        <TextBlock Text="HTTP СЕРВЕР"
+                                        FontSize="16"
+                                        FontWeight="Bold"
+                                        TextAlignment="Center"/>
+
+                        <GroupBox Header="Управление"
+                                        Margin="0,5">
+                                <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Порт:"
+                                                        VerticalAlignment="Center"/>
+                                        <TextBox x:Name="txtPort"
+                                                        Text="8080"
+                                                        Width="60"
+                                                        Margin="5"/>
+                                        <Button x:Name="btnStartServer"
+                                                        Content="Запустить"
+                                                        Click="BtnStartServer_Click"
+                                                        Margin="2"/>
+                                        <Button x:Name="btnStopServer"
+                                                        Content="Стоп"
+                                                        Click="BtnStopServer_Click"
+                                                        IsEnabled="False"
+                                                        Margin="2"/>
+                                </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Статистика"
+                                        Margin="0,5">
+                                <Grid>
+                                        <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Row="0"
+                                                        Grid.Column="0"
+                                                        Text="Всего запросов:"
+                                                        Margin="2"/>
+                                        <TextBlock Grid.Row="0"
+                                                        Grid.Column="1"
+                                                        x:Name="txtTotalRequests"
+                                                        Text="0"
+                                                        Margin="2"/>
+
+                                        <TextBlock Grid.Row="1"
+                                                        Grid.Column="0"
+                                                        Text="GET запросов:"
+                                                        Margin="2"/>
+                                        <TextBlock Grid.Row="1"
+                                                        Grid.Column="1"
+                                                        x:Name="txtGetRequests"
+                                                        Text="0"
+                                                        Margin="2"/>
+
+                                        <TextBlock Grid.Row="2"
+                                                        Grid.Column="0"
+                                                        Text="POST запросов:"
+                                                        Margin="2"/>
+                                        <TextBlock Grid.Row="2"
+                                                        Grid.Column="1"
+                                                        x:Name="txtPostRequests"
+                                                        Text="0"
+                                                        Margin="2"/>
+
+                                        <TextBlock Grid.Row="3"
+                                                        Grid.Column="0"
+                                                        Text="Время работы:"
+                                                        Margin="2"/>
+                                        <TextBlock Grid.Row="3"
+                                                        Grid.Column="1"
+                                                        x:Name="txtUptime"
+                                                        Text="00:00:00"
+                                                        Margin="2"/>
+                                </Grid>
+                        </GroupBox>
+
+                        <GroupBox Header="Фильтр логов"
+                                        Margin="0,5">
+                                <StackPanel Orientation="Horizontal">
+                                        <ComboBox x:Name="cmbMethodFilter"
+                                                        Width="80"
+                                                        SelectionChanged="CmbFilter_SelectionChanged">
+                                                <ComboBoxItem>Все</ComboBoxItem>
+                                                <ComboBoxItem>GET</ComboBoxItem>
+                                                <ComboBoxItem>POST</ComboBoxItem>
+                                        </ComboBox>
+                                        <ComboBox x:Name="cmbStatusFilter"
+                                                        Width="80"
+                                                        Margin="5,0"
+                                                        SelectionChanged="CmbFilter_SelectionChanged">
+                                                <ComboBoxItem>Все</ComboBoxItem>
+                                                <ComboBoxItem>200</ComboBoxItem>
+                                                <ComboBoxItem>404</ComboBoxItem>
+                                                <ComboBoxItem>500</ComboBoxItem>
+                                        </ComboBox>
+                                        <Button Content="Очистить"
+                                                        Click="BtnClearLogs_Click"
+                                                        Width="80"/>
+                                </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Логи"
+                                        Margin="0,5">
+                                <TextBox x:Name="txtLogs"
+                                                Height="200"
+                                                IsReadOnly="True"
+                                         VerticalScrollBarVisibility="Auto"
+                                                FontFamily="Consolas"
+                                                FontSize="10"/>
+                        </GroupBox>
+                </StackPanel>
+
+                <!-- Правая панель - Клиент -->
+                <StackPanel Grid.Column="1"
+                                Margin="10">
+                        <TextBlock Text="HTTP КЛИЕНТ"
+                                        FontSize="16"
+                                        FontWeight="Bold"
+                                        TextAlignment="Center"/>
+
+                        <GroupBox Header="Настройка запроса"
+                                        Margin="0,5">
+                                <StackPanel>
+                                        <StackPanel Orientation="Horizontal"
+                                                        Margin="0,2">
+                                                <TextBlock Text="URL:"
+                                                                Width="40"/>
+                                                <TextBox x:Name="txtUrl"
+                                                                Text="http://localhost:8080/"
+                                                                Width="280"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal"
+                                                        Margin="0,5">
+                                                <TextBlock Text="Метод:"
+                                                                Width="40"/>
+                                                <ComboBox x:Name="cmbMethod"
+                                                                Width="80">
+                                                        <ComboBoxItem>GET</ComboBoxItem>
+                                                        <ComboBoxItem>POST</ComboBoxItem>
+                                                </ComboBox>
+                                        </StackPanel>
+                                        <TextBlock Text="Тело запроса (JSON):"
+                                                        Margin="0,5,0,0"/>
+                                        <TextBox x:Name="txtRequestBody"
+                                                        Height="80"
+                                                        TextWrapping="Wrap"
+                                                 Text="{}{&quot;message&quot;: &quot;Привет, сервер!&quot;}"
+                                                        Margin="0,2,0,0"/>
+                                        <Button x:Name="btnSendRequest"
+                                                        Content="Отправить запрос"
+                                                Click="BtnSendRequest_Click"
+                                                        Background="LightBlue"
+                                                        Margin="0,10,0,0"/>
+                                </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Ответ сервера"
+                                        Margin="0,5">
+                                <StackPanel>
+                                        <TextBlock x:Name="txtResponseStatus"
+                                                        Text="Статус: -"/>
+                                        <TextBox x:Name="txtResponseBody"
+                                                        Height="120"
+                                                        TextWrapping="Wrap"
+                                                 IsReadOnly="True"
+                                                        VerticalScrollBarVisibility="Auto"
+                                                        Margin="0,5,0,0"/>
+                                </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Тестирование внешних API"
+                                        Margin="0,5">
+                                <StackPanel>
+                                        <Button Content="Тест: JSONPlaceholder Post"
+                                                        Click="BtnTestApi_Click"
+                                                        Margin="0,2"
+                                                        Background="LightGray"/>
+                                        <Button Content="Тест: Случайный факт о котах"
+                                                        Click="BtnRandomFact_Click"
+                                                        Margin="0,2"
+                                                        Background="LightGray"/>
+                                </StackPanel>
+                        </GroupBox>
+                </StackPanel>
+        </Grid>
+</Window>
